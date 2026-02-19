@@ -1,15 +1,16 @@
 class Block
   attr_reader :index, :timestamp, :transactions, 
 							:transactions_count, :previous_hash, 
-							:nonce, :hash 
+							:nonce, :hash , :creator
 
-  def initialize(index, transactions, previous_hash)
+  def initialize(index, transactions, previous_hash, creator = "Vicente")
     @index         		 	 = index
     @timestamp      	 	 = Time.now
     @transactions 	 		 = transactions
 		@transactions_count  = transactions.size
     @previous_hash 		 	 = previous_hash
     @nonce, @hash  		 	 = compute_hash_with_proof_of_work
+    @creator             = creator
   end
 
 	def compute_hash_with_proof_of_work(difficulty="00")
@@ -41,6 +42,6 @@ class Block
   end
 
   def self.next( previous, transactions )
-    Block.new( previous.index+1, transactions, previous.hash )
+    Block.new( previous.index+1, transactions, previous.hash, creator )
   end
 end  # class Block
